@@ -1,0 +1,1015 @@
+{
+  "frames": {
+    "dragon-dash-triple-cut-fire_000.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_001.png": {
+      "frame": {
+        "x": 188,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_002.png": {
+      "frame": {
+        "x": 376,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_003.png": {
+      "frame": {
+        "x": 564,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_004.png": {
+      "frame": {
+        "x": 752,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_005.png": {
+      "frame": {
+        "x": 940,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_006.png": {
+      "frame": {
+        "x": 1128,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_007.png": {
+      "frame": {
+        "x": 0,
+        "y": 144,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_008.png": {
+      "frame": {
+        "x": 188,
+        "y": 144,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_009.png": {
+      "frame": {
+        "x": 376,
+        "y": 144,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_010.png": {
+      "frame": {
+        "x": 564,
+        "y": 144,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_011.png": {
+      "frame": {
+        "x": 752,
+        "y": 144,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_012.png": {
+      "frame": {
+        "x": 940,
+        "y": 144,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_013.png": {
+      "frame": {
+        "x": 1128,
+        "y": 144,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_014.png": {
+      "frame": {
+        "x": 0,
+        "y": 288,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_015.png": {
+      "frame": {
+        "x": 188,
+        "y": 288,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_016.png": {
+      "frame": {
+        "x": 376,
+        "y": 288,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_017.png": {
+      "frame": {
+        "x": 564,
+        "y": 288,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_018.png": {
+      "frame": {
+        "x": 752,
+        "y": 288,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_019.png": {
+      "frame": {
+        "x": 940,
+        "y": 288,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_020.png": {
+      "frame": {
+        "x": 1128,
+        "y": 288,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_021.png": {
+      "frame": {
+        "x": 0,
+        "y": 432,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_022.png": {
+      "frame": {
+        "x": 188,
+        "y": 432,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_023.png": {
+      "frame": {
+        "x": 376,
+        "y": 432,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_024.png": {
+      "frame": {
+        "x": 564,
+        "y": 432,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_025.png": {
+      "frame": {
+        "x": 752,
+        "y": 432,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_026.png": {
+      "frame": {
+        "x": 940,
+        "y": 432,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_027.png": {
+      "frame": {
+        "x": 1128,
+        "y": 432,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_028.png": {
+      "frame": {
+        "x": 0,
+        "y": 576,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_029.png": {
+      "frame": {
+        "x": 188,
+        "y": 576,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_030.png": {
+      "frame": {
+        "x": 376,
+        "y": 576,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_031.png": {
+      "frame": {
+        "x": 564,
+        "y": 576,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_032.png": {
+      "frame": {
+        "x": 752,
+        "y": 576,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_033.png": {
+      "frame": {
+        "x": 940,
+        "y": 576,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_034.png": {
+      "frame": {
+        "x": 1128,
+        "y": 576,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_035.png": {
+      "frame": {
+        "x": 0,
+        "y": 720,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_036.png": {
+      "frame": {
+        "x": 188,
+        "y": 720,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_037.png": {
+      "frame": {
+        "x": 376,
+        "y": 720,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_038.png": {
+      "frame": {
+        "x": 564,
+        "y": 720,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_039.png": {
+      "frame": {
+        "x": 752,
+        "y": 720,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_040.png": {
+      "frame": {
+        "x": 940,
+        "y": 720,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_041.png": {
+      "frame": {
+        "x": 1128,
+        "y": 720,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_042.png": {
+      "frame": {
+        "x": 0,
+        "y": 864,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_043.png": {
+      "frame": {
+        "x": 188,
+        "y": 864,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_044.png": {
+      "frame": {
+        "x": 376,
+        "y": 864,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_045.png": {
+      "frame": {
+        "x": 564,
+        "y": 864,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_046.png": {
+      "frame": {
+        "x": 752,
+        "y": 864,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
+    }
+  },
+  "meta": {
+    "app": "https://vfxsmith.com",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1316,
+      "h": 1008
+    },
+    "scale": "1",
+    "vfxsmith": {
+      "fps": 24,
+      "loop": false,
+      "columns": 7,
+      "pivot": [
+        56,
+        112
+      ],
+      "beats": [
+        0.14,
+        0.39999999999999997,
+        0.62,
+        0.755
+      ]
+    }
+  }
+}

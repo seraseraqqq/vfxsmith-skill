@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>pixel-vfx-rig — Procedural Pixel VFX &amp; Skeletal Action Binding Inspector</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --panel: #111115;
+      --line: #23232a;
+      --ink: #f3f1eb;
+      --muted: #8f8e97;
+      --accent: #f3efe6;
+      --accent-ink: #0a0a0c;
+      --chip: #1a1a21;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #0d0d10;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; }
+    .brand strong { font-size: 14px; letter-spacing: 0.02em; }
+    .brand span { color: var(--muted); font-size: 12px; }
+    .cta-row { display: flex; gap: 8px; }
+    a.btn, button.btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 6px; text-decoration: none;
+      font: 500 12px/1.2 inherit; cursor: pointer; border: 1px solid var(--line);
+      background: var(--chip); color: var(--ink);
+    }
+    a.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      min-height: 0;
+    }
+    .stage-wrap {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; gap: 14px;
+    }
+    canvas {
+      image-rendering: pixelated;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #09090d;
+      max-width: 100%;
+    }
+    .transport {
+      display: flex; align-items: center; gap: 10px; width: min(720px, 100%);
+      padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+    }
+    .transport input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); }
+    aside {
+      border-left: 1px solid var(--line);
+      background: var(--panel);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    h3 {
+      margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+    }
+    .group { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 5px 10px; border-radius: 5px; border: 1px solid var(--line);
+      background: var(--chip); color: var(--ink); cursor: pointer; font-size: 12px;
+    }
+    .chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+    label { font-size: 12px; color: var(--ink); }
+    .parts-list { display: flex; flex-direction: column; gap: 8px; }
+    .part-card {
+      padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #0d0d11;
+    }
+    .part-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; }
+    .note {
+      font-size: 12px; color: var(--muted); line-height: 1.5;
+      padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #0d0d11;
+    }
+    .note a { color: var(--ink); }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+      aside { border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong>pixel-vfx-rig</strong>
+      <span>Zero-Dither Procedural Pixel VFX · Linked Skills · 3D-to-Pixel IK Skeletal Binding</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="https://github.com/seraseraqqq/pixel-vfx-rig" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-wrap">
+      <canvas id="cv" width="720" height="408"></canvas>
+      <div class="transport">
+        <button class="btn" id="playBtn">Pause</button>
+        <button class="btn" id="replayBtn">Replay</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" />
+        <span class="mono" id="timeLabel">0.00s</span>
+      </div>
+      <div class="mono" id="socketReadout">Sockets: —</div>
+    </section>
+
+    <aside>
+      <div class="group">
+        <h3>Asset / Linked Skill</h3>
+        <div class="chips" id="assetChips"></div>
+      </div>
+
+      <div class="group" id="elementGroup">
+        <h3>Element Preset (1-Knob Coupling)</h3>
+        <div class="chips" id="elementChips"></div>
+      </div>
+
+      <div class="group">
+        <h3>Inspection Layers</h3>
+        <div class="chips" id="layerChips"></div>
+        <div class="row" style="margin-top:10px">
+          <label><input type="checkbox" id="actToggle" checked /> Bind 3D-to-Pixel Skeleton</label>
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="rigOverlay" checked /> Show Skeleton Bones &amp; Sockets</label>
+        </div>
+        <div class="row">
+          <label>Playback Speed</label>
+          <select id="speedSel" style="background:#1a1a21;color:#f3f1eb;border:1px solid #23232a;border-radius:4px;padding:3px 6px;">
+            <option value="1">1.0× (Real-time)</option>
+            <option value="0.5">0.5× (Half-speed)</option>
+            <option value="0.25">0.25× (Frame study)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="group" id="partsGroup">
+        <h3>Parts · Live Editing</h3>
+        <div class="parts-list" id="partsList"></div>
+      </div>
+
+      <div class="note">
+        Pure deterministic JS (zero Bayer dither, zero runtime deps). Built with the <code>defineParts</code> &amp; skeletal binding spec from <a href="https://vfxsmith.com" target="_blank" rel="noopener">vfxsmith.com</a> (MIT).
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import {
+      createFrame, clearFrame, createFx, composite, createAct, actBounds, actSpan,
+      backdrop, poseAt, rigSockets, ELEMENT_PRESETS
+    } from "../runtime/index.js";
+    import * as dragonDash from "./dragon-dash-triple-cut.js";
+    import * as dragonCounter from "./dragon-counter-plunge.js";
+
+    const ASSETS = [
+      { id: "dragon", label: "Dragon Dash Triple Cut (3-Pass Z-Dash)", mod: dragonDash },
+      { id: "counter", label: "Dragon Counter Plunge (Linked Derivative)", mod: dragonCounter },
+    ];
+
+    const state = {
+      assetId: "dragon",
+      element: "fire",
+      layer: "composite",
+      act: true,
+      showRig: true,
+      playing: true,
+      speed: 1,
+      partOverrides: {},
+      t: 0,
+    };
+
+    const cv = document.getElementById("cv");
+    const ctx = cv.getContext("2d");
+    const scrub = document.getElementById("scrub");
+    const timeLabel = document.getElementById("timeLabel");
+    const socketReadout = document.getElementById("socketReadout");
+    const playBtn = document.getElementById("playBtn");
+
+    let runner = null;
+    let frame = null;
+    let bg = null;
+    let imgData = null;
+    let simW = 240, simH = 136, ox = 64, oy = 114, scale = 3;
+    let totalDur = 2.0, spanFrom = 0;
+
+    function activeMod() {
+      return ASSETS.find((a) => a.id === state.assetId).mod;
+    }
+
+    function buildChips(containerId, items, activeVal, onPick) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      for (const item of items) {
+        const b = document.createElement("button");
+        b.className = "chip" + (item.id === activeVal ? " active" : "");
+        b.textContent = item.label;
+        b.onclick = () => onPick(item.id);
+        el.appendChild(b);
+      }
+    }
+
+    function rebuildPartsUI() {
+      const mod = activeMod();
+      const partsList = document.getElementById("partsList");
+      const controls = mod.meta.controls || {};
+      const groups = new Map();
+      for (const [k, spec] of Object.entries(controls)) {
+        if (spec && spec.group) {
+          if (!groups.has(spec.group)) groups.set(spec.group, []);
+          groups.get(spec.group).push({ key: k, ...spec });
+        }
+      }
+      document.getElementById("partsGroup").style.display = groups.size ? "block" : "none";
+      partsList.innerHTML = "";
+      for (const [groupName, fields] of groups) {
+        const onField = fields.find((f) => f.key.endsWith("On"));
+        const scaleField = fields.find((f) => f.key.endsWith("Scale"));
+        const card = document.createElement("div");
+        card.className = "part-card";
+        const onVal = onField ? (state.partOverrides[onField.key] ?? mod.meta.options[onField.key] ?? 1) : 1;
+        const scVal = scaleField ? (state.partOverrides[scaleField.key] ?? mod.meta.options[scaleField.key] ?? 1) : 1;
+        card.innerHTML = `
+          <div class="part-head">
+            <span>${groupName}</span>
+            ${onField ? `<label><input type="checkbox" ${onVal ? "checked" : ""} data-on="${onField.key}" /> Show</label>` : ""}
+          </div>
+          ${scaleField ? `<div class="row"><span class="mono">Scale ${Number(scVal).toFixed(2)}×</span><input type="range" min="0.4" max="1.8" step="0.05" value="${scVal}" data-sc="${scaleField.key}" style="width:120px" /></div>` : ""}
+        `;
+        card.querySelectorAll("input[data-on]").forEach((inp) => {
+          inp.onchange = () => { state.partOverrides[inp.dataset.on] = inp.checked ? 1 : 0; resetRunner(); };
+        });
+        card.querySelectorAll("input[data-sc]").forEach((inp) => {
+          inp.oninput = () => { state.partOverrides[inp.dataset.sc] = Number(inp.value); resetRunner(); };
+        });
+        partsList.appendChild(card);
+      }
+    }
+
+    function resetRunner() {
+      const mod = activeMod();
+      const elem = ELEMENT_PRESETS[state.element];
+      const useAct = state.act && Boolean(mod.act);
+      const opts = {
+        ...state.partOverrides,
+        element: state.element,
+        palette: elem.palette,
+      };
+
+      if (useAct) {
+        const b = actBounds(mod);
+        const pad = 10;
+        simW = Math.max(mod.meta.size[0], Math.ceil(b.x1 - b.x0) + pad * 2);
+        simH = Math.max(mod.meta.size[1], Math.ceil(b.y1 - b.y0) + pad * 2);
+        ox = Math.round(-b.x0 + pad);
+        oy = Math.round(-b.y0 + pad);
+        const sp = actSpan(mod);
+        spanFrom = sp.from;
+        totalDur = sp.to - sp.from;
+        runner = createAct(mod, { x: ox, y: oy, ...opts });
+      } else {
+        simW = mod.meta.size[0];
+        simH = mod.meta.size[1];
+        ox = mod.meta.origin[0];
+        oy = mod.meta.origin[1];
+        spanFrom = 0;
+        totalDur = mod.meta.duration ?? 0.6;
+        runner = createFx(mod, { x: ox, y: oy, ...opts });
+      }
+
+      scale = simW > 200 ? 3 : 4;
+      cv.width = simW * scale;
+      cv.height = simH * scale;
+      frame = createFrame(simW, simH);
+      bg = backdrop(mod.meta.bg || "ground", simW, simH, oy);
+      imgData = new ImageData(simW, simH);
+      state.t = 0;
+    }
+
+    function stepTo(targetSec) {
+      resetRunner();
+      const dt = 1 / 60;
+      const steps = Math.max(0, Math.round(targetSec / dt));
+      for (let i = 0; i < steps; i++) runner.update(dt);
+      state.t = targetSec;
+    }
+
+    const off = document.createElement("canvas");
+    const offCtx = off.getContext("2d");
+
+    function renderFrame() {
+      clearFrame(frame);
+      if (state.act && activeMod().act) {
+        runner.draw(frame);
+      } else {
+        runner.draw(frame, "back");
+        runner.draw(frame, "front");
+      }
+
+      if (state.layer === "composite") {
+        composite(frame, imgData.data, bg);
+      } else {
+        const src = state.layer === "emission" ? frame.light : frame.color;
+        for (let i = 0; i < src.length; i++) {
+          const c = src[i];
+          const j = i * 4;
+          const r = c & 255, g = (c >>> 8) & 255, b = (c >>> 16) & 255;
+          imgData.data[j] = r;
+          imgData.data[j + 1] = g;
+          imgData.data[j + 2] = b;
+          imgData.data[j + 3] = state.layer === "emission" ? 255 : (c >>> 24);
+        }
+      }
+
+      off.width = simW;
+      off.height = simH;
+      offCtx.putImageData(imgData, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(off, 0, 0, cv.width, cv.height);
+
+      // Draw live 3D-to-pixel skeleton bones & attachment sockets overlay.
+      const mod = activeMod();
+      if (state.showRig && state.act && mod.act) {
+        const actT = spanFrom + state.t;
+        const pose = poseAt(mod.act.poses, actT);
+        const sk = rigSockets(pose);
+        const sx = (x) => (ox + x) * scale;
+        const sy = (y) => (oy + y) * scale;
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(125, 224, 255, 0.75)";
+        ctx.lineWidth = 1.5;
+        for (const [a, b] of sk.bones) {
+          const pa = sk.joints[a], pb = sk.joints[b];
+          ctx.beginPath();
+          ctx.moveTo(sx(pa[0]), sy(pa[1]));
+          ctx.lineTo(sx(pb[0]), sy(pb[1]));
+          ctx.stroke();
+        }
+        // Weapon axis line (handN -> weaponTip)
+        ctx.strokeStyle = "rgba(255, 214, 92, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(sx(sk.handN[0]), sy(sk.handN[1]));
+        ctx.lineTo(sx(sk.weaponTip[0]), sy(sk.weaponTip[1]));
+        ctx.stroke();
+
+        // Key sockets
+        const drawSocket = (pt, col, label) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(sx(pt[0]) - 3, sy(pt[1]) - 3, 6, 6);
+          ctx.font = "10px monospace";
+          ctx.fillText(label, sx(pt[0]) + 5, sy(pt[1]) - 4);
+        };
+        drawSocket(sk.feet, "#7dffb3", "feet");
+        drawSocket(sk.handN, "#7de0ff", "handN");
+        drawSocket(sk.weaponTip, "#ffd65c", "weaponTip");
+        ctx.restore();
+
+        socketReadout.textContent =
+          `Sockets @ t=${actT.toFixed(2)}s | feet=[${sk.feet[0].toFixed(1)},${sk.feet[1].toFixed(1)}] | handN=[${sk.handN[0].toFixed(1)},${sk.handN[1].toFixed(1)}] | weaponTip=[${sk.weaponTip[0].toFixed(1)},${sk.weaponTip[1].toFixed(1)}]`;
+      } else {
+        socketReadout.textContent = `Canvas: ${simW}×${simH}px @ ${scale}× nearest-neighbor`;
+      }
+
+      scrub.value = Math.min(1000, Math.round((state.t / Math.max(0.01, totalDur)) * 1000));
+      timeLabel.textContent = `${state.t.toFixed(2)}s / ${totalDur.toFixed(2)}s`;
+    }
+
+    function syncUI() {
+      buildChips("assetChips", ASSETS, state.assetId, (id) => {
+        state.assetId = id;
+        state.partOverrides = {};
+        syncUI();
+        rebuildPartsUI();
+        resetRunner();
+      });
+      buildChips(
+        "elementChips",
+        Object.entries(ELEMENT_PRESETS).map(([id, v]) => ({ id, label: v.label })),
+        state.element,
+        (id) => {
+          state.element = id;
+          syncUI();
+          resetRunner();
+        },
+      );
+      buildChips(
+        "layerChips",
+        [
+          { id: "composite", label: "Composite" },
+          { id: "color", label: "Base Color" },
+          { id: "emission", label: "Emission" },
+        ],
+        state.layer,
+        (id) => {
+          state.layer = id;
+          syncUI();
+        },
+      );
+    }
+
+    playBtn.onclick = () => {
+      state.playing = !state.playing;
+      playBtn.textContent = state.playing ? "Pause" : "Play";
+    };
+    document.getElementById("replayBtn").onclick = () => {
+      resetRunner();
+      state.playing = true;
+      playBtn.textContent = "Pause";
+    };
+    scrub.oninput = () => {
+      state.playing = false;
+      playBtn.textContent = "Play";
+      stepTo((Number(scrub.value) / 1000) * totalDur);
+    };
+    document.getElementById("actToggle").onchange = (e) => { state.act = e.target.checked; resetRunner(); };
+    document.getElementById("rigOverlay").onchange = (e) => { state.showRig = e.target.checked; };
+    document.getElementById("speedSel").onchange = (e) => { state.speed = Number(e.target.value); };
+
+    syncUI();
+    rebuildPartsUI();
+    resetRunner();
+
+    let last = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000) * state.speed;
+      last = now;
+      if (state.playing) {
+        runner.update(dt);
+        state.t += dt;
+        if (runner.done() || state.t > totalDur + 0.35) resetRunner();
+      }
+      renderFrame();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
