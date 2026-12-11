@@ -156,6 +156,9 @@ function captureFrames(mod, { useAct, element }) {
     const maxSteps = Math.ceil((span.to - span.from + 0.6) * fps);
     for (let i = 0; i < maxSteps; i++) {
       const f = createFrame(w, h);
+      const [sx, sy] = runner.shake;
+      f.ox = -sx;
+      f.oy = -sy;
       runner.draw(f);
       frames.push(f);
       runner.update(1 / fps);

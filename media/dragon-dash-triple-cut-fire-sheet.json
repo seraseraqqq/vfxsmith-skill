@@ -986,6 +986,27 @@
         "h": 144
       },
       "duration": 42
+    },
+    "dragon-dash-triple-cut-fire_047.png": {
+      "frame": {
+        "x": 940,
+        "y": 864,
+        "w": 188,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 188,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 188,
+        "h": 144
+      },
+      "duration": 42
     }
   },
   "meta": {

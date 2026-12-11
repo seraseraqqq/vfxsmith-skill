@@ -162,6 +162,8 @@ export function drawPixelDragonLock(p, cx, cy, uPhase, isGround, C) {
 
 export function create(o = {}) {
   const seed = o.seed ?? 1;
+  const elem = o.element && ELEMENT_PRESETS[o.element] ? ELEMENT_PRESETS[o.element] : null;
+  if (elem && act?.hits) for (const h of act.hits) h.skin = elem.skin;
   const helixK = clamp(o.helixScale ?? 1.0, 0.78, 1.22);
   const bounds = [-32, -88, 112, 18];
   const stStone = makeStone("#544963");
@@ -256,8 +258,10 @@ export function create(o = {}) {
 
     draw(p) {
       if (t >= DURATION - 0.025) return;
-      const elemPal = o.element && ELEMENT_PRESETS[o.element] && o.palette === COMBO_PALETTES.DRAGON_BLAZE
-        ? ELEMENT_PRESETS[o.element].palette
+      const elem = o.element && ELEMENT_PRESETS[o.element] ? ELEMENT_PRESETS[o.element] : null;
+      if (elem && act?.hits) for (const h of act.hits) h.skin = elem.skin;
+      const elemPal = elem && o.palette === COMBO_PALETTES.DRAGON_BLAZE
+        ? elem.palette
         : o.palette;
       const C = fit(elemPal, 8);
       const FR = makeFireRamp(C);

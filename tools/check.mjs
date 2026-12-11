@@ -17,6 +17,7 @@ import {
   createFrame,
   clearFrame,
   createFx,
+  createAct,
   Painter,
   poseAt,
   shortfall,
@@ -161,9 +162,29 @@ function checkSkeletalAct(mod) {
     errors.push(`skeletal IK reach exceeded: max shortfall ${maxSf.toFixed(2)}px at t=${worstT.toFixed(2)}s (limit 2.0px)`);
   }
 
+  // Verify straw target dummy actually receives hit reactions (sway / straw burst / flash) when hits are declared.
+  let maxTargetTheta = 0;
+  let peakStraw = 0;
+  if ((a.hits || []).length > 0 && (a.target || (a.targets && a.targets.length))) {
+    const runner = createAct(mod, { x: 64, y: 96 });
+    const dt = 1 / 30;
+    const steps = Math.ceil((span.to - span.from + 0.4) * 30);
+    for (let i = 0; i < steps; i++) {
+      runner.update(dt);
+      for (const tg of runner.targets) {
+        if (Math.abs(tg.theta) > maxTargetTheta) maxTargetTheta = Math.abs(tg.theta);
+        if (tg.straw.length > peakStraw) peakStraw = tg.straw.length;
+      }
+      if (runner.done() && i > 6) break;
+    }
+    if (maxTargetTheta < 0.05 || peakStraw === 0) {
+      errors.push(`target dummy did not react to declared hits (maxTheta=${maxTargetTheta.toFixed(3)}, peakStraw=${peakStraw})`);
+    }
+  }
+
   return {
     errors,
-    info: `poses=${a.poses.length}, hits=${(a.hits || []).length}, maxIKShortfall=${maxSf.toFixed(2)}px`,
+    info: `poses=${a.poses.length}, hits=${(a.hits || []).length}, maxIKShortfall=${maxSf.toFixed(2)}px, targetSway=${maxTargetTheta.toFixed(2)}rad`,
   };
 }
 

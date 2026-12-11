@@ -176,8 +176,8 @@ export const ACTION_ARCHETYPES = {
       [beat + 0.01, { ...READY, weapon, x: x + step, crouch: 5, lean: 7, fx: 13, fy: -22, bx: -6, by: -19, sa: 0.22, wl: 1, ffx: 10, fbx: -11, ghost: true }, "out"],
       [beat + 0.15, { ...READY, weapon, x: x + step + 2, crouch: 4, lean: 5, fx: 12, fy: -17, bx: -4, by: -18, sa: 0.55, wl: 0.94, ffx: 10, fbx: -9 }],
     ],
-    hit: (beat, targetX) => ({ t: beat + 0.01, stop: 0.048, shake: 0.11, amp: 2.2, push: 1.4, straw: 9, skin: hitSkin, at: targetX }),
-    dust: (beat) => [{ t: beat, x: x + step * 0.4, dir: -1, count: 6 }],
+    hit: (beat) => ({ t: beat + 0.01, stop: 0.048, shake: 0.11, amp: 2.2, push: 2.4, straw: 10, skin: hitSkin }),
+    dust: (beat) => [{ t: beat, x: x + step * 0.4, dir: -1, n: 6 }],
   }),
 
   slash_up: ({ weapon = "sword", x = 0, step = 10, hitSkin = "flash" }) => ({
@@ -190,8 +190,8 @@ export const ACTION_ARCHETYPES = {
       [beat + 0.01, { ...READY, weapon, x: x + step, y: -3, crouch: 1, lean: -2, fx: 10, fy: -36, bx: -6, by: -21, sa: -1.18, wl: 1, toeF: true, ffx: 8, fbx: -8, ghost: true }, "out"],
       [beat + 0.16, { ...READY, weapon, x: x + step + 1, y: 0, crouch: 3, lean: 1, fx: 9, fy: -32, bx: -3, by: -21, sa: -0.95, ffx: 8, fbx: -8 }],
     ],
-    hit: (beat, targetX) => ({ t: beat + 0.01, stop: 0.052, shake: 0.12, amp: 2.5, push: 1.6, straw: 10, skin: hitSkin, at: targetX }),
-    dust: (beat) => [{ t: beat, x: x + step * 0.5, dir: -1, count: 6 }],
+    hit: (beat) => ({ t: beat + 0.01, stop: 0.052, shake: 0.12, amp: 2.5, push: 2.6, straw: 12, skin: hitSkin }),
+    dust: (beat) => [{ t: beat, x: x + step * 0.5, dir: -1, n: 6 }],
   }),
 
   cleave_heavy: ({ weapon = "sword", x = 0, step = 14, hitSkin = "char" }) => ({
@@ -204,10 +204,10 @@ export const ACTION_ARCHETYPES = {
       [beat + 0.01, { ...READY, weapon, two: true, x: x + step, y: 0, crouch: 9, lean: 10, fx: 13, fy: -13, sa: 0.52, wl: 1, ffx: 12, fbx: -12, ghost: true }, "in"],
       [beat + 0.22, { ...READY, weapon, two: true, x: x + step + 2, y: 0, crouch: 8, lean: 8, fx: 12, fy: -14, sa: 0.58, ffx: 12, fbx: -11 }],
     ],
-    hit: (beat, targetX) => ({ t: beat + 0.01, stop: 0.085, shake: 0.18, amp: 3.6, push: 2.8, straw: 16, skin: hitSkin, at: targetX }),
+    hit: (beat) => ({ t: beat + 0.01, stop: 0.085, shake: 0.18, amp: 3.6, push: 4.0, straw: 18, skin: hitSkin }),
     dust: (beat) => [
-      { t: beat, x: x + step + 10, dir: 1, count: 10 },
-      { t: beat, x: x + step - 4, dir: -1, count: 7 },
+      { t: beat, x: x + step + 10, dir: 1, n: 10 },
+      { t: beat, x: x + step - 4, dir: -1, n: 7 },
     ],
   }),
 
@@ -220,8 +220,8 @@ export const ACTION_ARCHETYPES = {
       [beat + 0.01, { ...READY, weapon, x: x + step, crouch: 6, lean: 9, fx: 14, fy: -23, bx: -7, by: -20, sa: 0.02, wl: 1, ffx: 12, fbx: -12, ghost: true }, "out"],
       [beat + 0.16, { ...READY, weapon, x: x + step + 1, crouch: 5, lean: 6, fx: 12, fy: -22, bx: -4, by: -20, sa: 0.08, ffx: 11, fbx: -10 }],
     ],
-    hit: (beat, targetX) => ({ t: beat + 0.01, stop: 0.055, shake: 0.12, amp: 2.4, push: 1.9, straw: 11, skin: hitSkin, at: targetX }),
-    dust: (beat) => [{ t: beat, x: x + step * 0.3, dir: -1, count: 7 }],
+    hit: (beat) => ({ t: beat + 0.01, stop: 0.055, shake: 0.12, amp: 2.4, push: 2.8, straw: 12, skin: hitSkin }),
+    dust: (beat) => [{ t: beat, x: x + step * 0.3, dir: -1, n: 7 }],
   }),
 };
 
@@ -499,7 +499,7 @@ export function bindTrajectoryToRig(segments, config = {}) {
       // Ground crouch anticipation before ignition.
       pushPose(t0 - 0.14, { ...READY, weapon, x: x0, y: 0, crouch: 4, lean: -2, fx: -6, fy: -24, bx: 9, by: -20, sa: -2.2, ffx: 6, fbx: -9 });
       pushPose(t0, { ...READY, weapon, x: x0, y: 0, crouch: 9, lean: 7, fx: -10, fy: -18, bx: 10, by: -17, sa: -2.65, wl: 0.88, ffx: 9, fbx: -11 }, "in");
-      dust.push({ t: t0 + 0.02, x: x0 - 4, dir: -1, count: 6 });
+      dust.push({ t: t0 + 0.02, x: x0 - 4, dir: -1, n: 6 });
       lastX = x0;
     } else if (seg.kind === "dash_cut") {
       // High-speed forward dash cut with ghost trail & blade aligned along trajectory tangent.
@@ -518,11 +518,11 @@ export function bindTrajectoryToRig(segments, config = {}) {
       });
       if (seg.hit !== false) {
         hits.push({
-          t: t0 + dur * 0.5, stop: 0.04, shake: 0.09, amp: 2.0, push: 1.3, straw: 8, skin: hitSkin, at: targetX,
+          t: t0 + dur * 0.42, stop: 0.045, shake: 0.1, amp: 2.2, push: 2.6, straw: 11, flash: 0.07, skin: hitSkin,
           ...(typeof seg.hit === "object" ? seg.hit : {}),
         });
       }
-      dust.push({ t: t0 + 0.01, x: x0, dir: -face, count: 7 });
+      dust.push({ t: t0 + 0.01, x: x0, dir: -face, n: 7 });
       lastX = x1 - 8 * face;
     } else if (seg.kind === "air_reverse_cut") {
       // Reverse airborne Z-dash flipping `face = -1` mid-air across the upper arc.
@@ -545,7 +545,7 @@ export function bindTrajectoryToRig(segments, config = {}) {
       });
       if (seg.hit !== false) {
         hits.push({
-          t: t0 + dur * 0.45, stop: 0.042, shake: 0.1, amp: 2.2, push: -1.1, straw: 9, skin: hitSkin, at: targetX,
+          t: t0 + dur * 0.42, stop: 0.048, shake: 0.11, amp: 2.5, push: -2.2, straw: 12, flash: 0.07, skin: hitSkin,
           ...(typeof seg.hit === "object" ? seg.hit : {}),
         });
       }
@@ -582,13 +582,13 @@ export function bindTrajectoryToRig(segments, config = {}) {
       });
       if (seg.hit !== false) {
         hits.push({
-          t: t0 + dur, stop: 0.088, shake: 0.2, amp: 4.0, push: 3.0, straw: 18, skin: hitSkin, at: targetX,
+          t: t0 + dur, stop: 0.09, shake: 0.22, amp: 4.2, push: 4.6, straw: 22, flash: 0.09, shiver: 0.28, skin: hitSkin,
           ...(typeof seg.hit === "object" ? seg.hit : {}),
         });
       }
       dust.push(
-        { t: t0 + dur, x: x1 + 6, dir: 1, count: 12 },
-        { t: t0 + dur, x: slamX - 4, dir: -1, count: 9 },
+        { t: t0 + dur, x: x1 + 6, dir: 1, n: 12 },
+        { t: t0 + dur, x: slamX - 4, dir: -1, n: 9 },
       );
       lastX = slamX;
     }

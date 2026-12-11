@@ -312,8 +312,13 @@
     function renderFrame() {
       clearFrame(frame);
       if (state.act && activeMod().act) {
+        const [sx, sy] = runner.shake;
+        frame.ox = -sx;
+        frame.oy = -sy;
         runner.draw(frame);
       } else {
+        frame.ox = 0;
+        frame.oy = 0;
         runner.draw(frame, "back");
         runner.draw(frame, "front");
       }
