@@ -1,5 +1,5 @@
 {
-  "name": "pixel-vfx-rig",
+  "name": "vfxsmith-skill",
   "version": "1.0.0",
   "type": "module",
   "description": "Zero-dependency procedural pixel art VFX runtime, linked-skill composition, 3D-to-pixel IK skeletal action binding, and coding-agent authoring skill.",

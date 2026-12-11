@@ -2,7 +2,7 @@
   <img src="media/hero-quad-elements.gif" width="840" alt="Dragon Dash Triple Cut rendered in four 8-step elemental palettes with a trajectory-bound 3D-to-pixel IK skeletal fighter.">
 </p>
 
-# pixel-vfx-rig
+# vfxsmith-skill
 
 **Procedural pixel art VFX without checkerboard dither, linked multi-stage skill derivation, and automatic 3D-to-pixel IK skeletal action binding — zero npm dependencies.**
 
@@ -29,8 +29,8 @@ Procedural pixel VFX written by scripts or coding agents usually break down in r
 ## Quickstart (Node 18+, Zero Dependencies)
 
 ```bash
-git clone https://github.com/seraseraqqq/pixel-vfx-rig.git
-cd pixel-vfx-rig
+git clone https://github.com/seraseraqqq/vfxsmith-skill.git
+cd vfxsmith-skill
 
 # 1. Interactive browser preview (4 palettes, Parts toggles, Color/Emission layers, live Skeleton & Sockets overlay)
 npm run preview

@@ -1,6 +1,6 @@
 # Notices
 
-This repository (`pixel-vfx-rig`) is licensed under the MIT License (see `LICENSE`).
+This repository (`vfxsmith-skill`) is licensed under the MIT License (see `LICENSE`).
 Its minimal procedural pixel VFX and 3D-to-pixel skeletal acting runtime builds upon the following MIT-licensed open-source projects:
 
 - **pixelfx** (https://github.com/patch-gg/pixelfx), Copyright (c) 2026 Patch, MIT License.

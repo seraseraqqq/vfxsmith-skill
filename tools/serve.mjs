@@ -35,5 +35,5 @@ const server = createServer((req, res) => {
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`pixel-vfx-rig preview running at http://127.0.0.1:${PORT}/demo/preview.html`);
+  console.log(`vfxsmith-skill preview running at http://127.0.0.1:${PORT}/demo/preview.html`);
 });
