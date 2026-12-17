@@ -1,0 +1,248 @@
+{
+  "id": "hearth_guild_tavern",
+  "title": "Hearthstone Adventurer Guild Tavern",
+  "projection": "topdown",
+  "grid": [672, 378],
+  "mode": "single",
+  "origin": [36, 150],
+  "scale": 2.0,
+  "bg_rgb": [22, 18, 20],
+  "character_archetype": "studio_64",
+  "player_radius": 7.0,
+  "wall_margin": 5.0,
+  "floors": [
+    {
+      "id": 0,
+      "name": "1F Tavern Taproom",
+      "y": 0,
+      "thickness": 6,
+      "material": "floor_stone",
+      "rects": [
+        [0, 0, 300, 180]
+      ],
+      "rugs": [
+        { "rect": [126, 114, 214, 166], "material": "floor_rug" },
+        { "rect": [18, 126, 108, 168], "material": "floor_rug" }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "2F Timber Loft Gallery",
+      "y": 42,
+      "thickness": 5.5,
+      "material": "floor_mezz",
+      "overhang_occluder": true,
+      "rects": [
+        [0, 0, 124, 92],
+        [124, 0, 300, 60],
+        [226, 60, 300, 146]
+      ],
+      "rugs": [
+        { "rect": [22, 22, 100, 72], "material": "floor_rug" },
+        { "rect": [242, 74, 286, 130], "material": "floor_rug" }
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "back_wall_main",
+      "box": [0, 0, -6, 300, 90, 0],
+      "floor": 0,
+      "material": "wall_timber",
+      "windows": [
+        { "u0": 26, "u1": 66, "y0": 50, "y1": 80, "arch": true, "mullions": [2, 2] },
+        { "u0": 134, "u1": 176, "y0": 50, "y1": 80, "arch": true, "mullions": [2, 2] },
+        { "u0": 236, "u1": 276, "y0": 50, "y1": 80, "arch": true, "mullions": [2, 2] }
+      ]
+    },
+    {
+      "id": "left_wall_trim",
+      "box": [-6, 0, -6, 0, 90, 180],
+      "floor": 0,
+      "material": "wall_stone"
+    },
+    {
+      "id": "right_wall_trim",
+      "box": [300, 0, -6, 306, 90, 180],
+      "floor": 0,
+      "material": "wall_stone"
+    }
+  ],
+  "stairs": [
+    {
+      "id": "tavern_stairs",
+      "from_floor": 0,
+      "to_floor": 1,
+      "rect": [124, 60, 196, 90],
+      "ascend_axis": "-x",
+      "steps": 11,
+      "material": "wood_stair",
+      "open_under": false,
+      "far_rail": false,
+      "near_rail": { "id": "stair_near_rail", "height": 17, "thickness": 3.0, "material": "rail_wood", "occluder": true, "xray": false }
+    }
+  ],
+  "props": [
+    {
+      "id": "hearth_fireplace",
+      "kind": "box",
+      "floor": 1,
+      "footprint": [76, 1, 114, 15],
+      "height": 34,
+      "material": "stone_hearth",
+      "occluder": false,
+      "blocks": true
+    },
+    {
+      "id": "pillar_loft_l",
+      "kind": "pillar",
+      "floor": 0,
+      "footprint": [100, 82, 110, 92],
+      "height": 36.5,
+      "material": "wood_dark",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "pillar_loft_r",
+      "kind": "pillar",
+      "floor": 0,
+      "footprint": [226, 134, 236, 144],
+      "height": 36.5,
+      "material": "wood_dark",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "bar_counter",
+      "kind": "box",
+      "floor": 0,
+      "footprint": [24, 130, 104, 146],
+      "height": 18,
+      "material": "wood_furniture",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "banquet_table_center",
+      "kind": "box",
+      "floor": 0,
+      "footprint": [144, 128, 194, 150],
+      "height": 15,
+      "material": "wood_furniture",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "quest_bookshelf_1f",
+      "kind": "shelf",
+      "floor": 0,
+      "footprint": [244, 156, 290, 170],
+      "height": 26,
+      "tiers": 3,
+      "material": "wood_shelf",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "ale_barrels_1f",
+      "kind": "box",
+      "floor": 0,
+      "footprint": [10, 98, 28, 114],
+      "height": 17,
+      "material": "barrel",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "rail_f1_left_front",
+      "kind": "railing",
+      "floor": 1,
+      "p0": [6, 90],
+      "p1": [122, 90],
+      "height": 15,
+      "thickness": 2.8,
+      "spindle_step": 8.0,
+      "material": "rail_wood",
+      "occluder": true,
+      "xray": false,
+      "blocks": true
+    },
+    {
+      "id": "rail_f1_back_bridge",
+      "kind": "railing",
+      "floor": 1,
+      "p0": [126, 58],
+      "p1": [226, 58],
+      "height": 15,
+      "thickness": 2.8,
+      "spindle_step": 8.0,
+      "material": "rail_wood",
+      "occluder": true,
+      "xray": false,
+      "blocks": true
+    },
+    {
+      "id": "rail_f1_right_inner",
+      "kind": "railing",
+      "floor": 1,
+      "p0": [228, 58],
+      "p1": [228, 144],
+      "height": 15,
+      "thickness": 2.8,
+      "spindle_step": 8.0,
+      "material": "rail_wood",
+      "occluder": true,
+      "xray": false,
+      "blocks": true
+    },
+    {
+      "id": "rail_f1_right_front",
+      "kind": "railing",
+      "floor": 1,
+      "p0": [228, 144],
+      "p1": [294, 144],
+      "height": 15,
+      "thickness": 2.8,
+      "spindle_step": 8.0,
+      "material": "rail_wood",
+      "occluder": true,
+      "xray": false,
+      "blocks": true
+    },
+    {
+      "id": "loft_table_left",
+      "kind": "box",
+      "floor": 1,
+      "footprint": [36, 36, 78, 56],
+      "height": 14,
+      "material": "wood_furniture",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "loft_shelf_back",
+      "kind": "shelf",
+      "floor": 1,
+      "footprint": [186, 2, 224, 14],
+      "height": 26,
+      "tiers": 3,
+      "material": "wood_shelf",
+      "occluder": false,
+      "blocks": true
+    }
+  ],
+  "spawn": {
+    "floor": 1,
+    "wx": 100,
+    "wz": 68,
+    "dir": "S"
+  }
+}

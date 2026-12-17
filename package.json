@@ -1,12 +1,16 @@
 {
   "name": "vfxsmith-skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
-  "description": "Zero-dependency procedural pixel art VFX runtime, linked-skill composition, 3D-to-pixel IK skeletal action binding, and coding-agent authoring skill.",
+  "description": "Zero-dependency procedural pixel art VFX runtime + IK skeletal action binding, playable 2.5D isometric/top-down pixel scene craft, and 2D side-scroller parallax scene skills with strict Static-vs-GIF separation.",
   "license": "MIT",
   "keywords": [
     "pixel-art",
     "vfx",
+    "pixel-scene",
+    "isometric",
+    "sidescroller",
+    "parallax",
     "game-dev",
     "sprite-sheet",
     "skeletal-animation",

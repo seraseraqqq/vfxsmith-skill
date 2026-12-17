@@ -1,0 +1,297 @@
+{
+  "id": "sunlit_conservatory_library",
+  "title": "Sunlit Botanical Conservatory Library",
+  "projection": "iso",
+  "grid": [672, 378],
+  "mode": "single",
+  "origin": [320.727, 137.454],
+  "scale": 1.909091,
+  "bg_rgb": [26, 28, 36],
+  "character_archetype": "studio_64",
+  "player_radius": 3.2,
+  "wall_margin": 2.5,
+  "floors": [
+    {
+      "id": 0,
+      "name": "1F Botanical Reading Hall",
+      "y": 0,
+      "thickness": 5,
+      "material": "floor_tile",
+      "rects": [
+        [0, 0, 128, 114]
+      ],
+      "rugs": [
+        { "rect": [60, 74, 116, 108], "material": "floor_rug" },
+        { "rect": [8, 56, 38, 102], "material": "floor_rug" }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "2F Sunlit Mezzanine Gallery",
+      "y": 34,
+      "thickness": 4.5,
+      "material": "floor_mezz",
+      "overhang_occluder": true,
+      "rects": [
+        [0, 0, 128, 36],
+        [0, 36, 42, 110]
+      ],
+      "rugs": [
+        { "rect": [78, 8, 120, 28], "material": "floor_rug" }
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "back_wall_north_right",
+      "box": [0, 0, -4, 128, 69, 0],
+      "floor": 0,
+      "material": "wall_cream",
+      "windows": [
+        { "u0": 16, "u1": 38, "y0": 39, "y1": 64, "arch": true, "mullions": [2, 3] },
+        { "u0": 54, "u1": 76, "y0": 39, "y1": 64, "arch": true, "mullions": [2, 3] },
+        { "u0": 92, "u1": 114, "y0": 39, "y1": 64, "arch": true, "mullions": [2, 3] }
+      ]
+    },
+    {
+      "id": "back_wall_north_left",
+      "box": [-4, 0, -4, 0, 69, 114],
+      "floor": 0,
+      "material": "wall_cream",
+      "windows": [
+        { "u0": 14, "u1": 34, "y0": 39, "y1": 64, "arch": true, "mullions": [2, 3] },
+        { "u0": 50, "u1": 70, "y0": 39, "y1": 64, "arch": true, "mullions": [2, 3] },
+        { "u0": 84, "u1": 104, "y0": 39, "y1": 64, "arch": true, "mullions": [2, 3] },
+        { "u0": 54, "u1": 72, "y0": 8, "y1": 27, "arch": true, "mullions": [2, 2] },
+        { "u0": 86, "u1": 104, "y0": 8, "y1": 27, "arch": true, "mullions": [2, 2] }
+      ]
+    }
+  ],
+  "stairs": [
+    {
+      "id": "main_stairs",
+      "from_floor": 0,
+      "to_floor": 1,
+      "rect": [48, 36, 68, 76],
+      "ascend_axis": "-z",
+      "steps": 10,
+      "material": "wood_stair",
+      "open_under": false,
+      "far_rail": { "height": 12, "material": "rail_teal" },
+      "near_rail": { "id": "stair_near_rail", "height": 13, "thickness": 2.0, "material": "rail_teal", "occluder": true, "xray": false }
+    }
+  ],
+  "props": [
+    {
+      "id": "pillar_mezz_a",
+      "kind": "pillar",
+      "floor": 0,
+      "footprint": [36, 56, 42, 62],
+      "height": 29.5,
+      "material": "stone_pillar",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "pillar_mezz_b",
+      "kind": "pillar",
+      "floor": 0,
+      "footprint": [36, 102, 42, 108],
+      "height": 29.5,
+      "material": "stone_pillar",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "pillar_mezz_c",
+      "kind": "pillar",
+      "floor": 0,
+      "footprint": [120, 30, 126, 36],
+      "height": 29.5,
+      "material": "stone_pillar",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "tree_atrium",
+      "kind": "tree",
+      "floor": 0,
+      "pos": [100, 56],
+      "planter_r": 9.0,
+      "planter_h": 5.5,
+      "collider_r": 8.5,
+      "trunk_h": 22,
+      "trunk_r": 3.4,
+      "crown_r": 15.5,
+      "planter_material": "planter",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "curved_shelf_inner",
+      "kind": "curved_shelf",
+      "floor": 0,
+      "center": [100, 58],
+      "r_inner": 23,
+      "r_outer": 29,
+      "deg0": 16,
+      "deg1": 96,
+      "segments": 4,
+      "height": 20,
+      "tiers": 3,
+      "material": "wood_shelf",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "curved_shelf_outer",
+      "kind": "curved_shelf",
+      "floor": 0,
+      "center": [100, 58],
+      "r_inner": 42,
+      "r_outer": 48,
+      "deg0": 26,
+      "deg1": 106,
+      "segments": 4,
+      "height": 20,
+      "tiers": 3,
+      "material": "wood_shelf",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "study_desk_1f",
+      "kind": "box",
+      "floor": 0,
+      "footprint": [10, 68, 25, 88],
+      "height": 11,
+      "material": "wood_furniture",
+      "occluder": false,
+      "xray": false,
+      "blocks": true
+    },
+    {
+      "id": "book_cart_1f",
+      "kind": "box",
+      "floor": 0,
+      "footprint": [48, 88, 60, 99],
+      "height": 10,
+      "material": "wood_shelf",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    },
+    {
+      "id": "rail_f1_left_front",
+      "kind": "railing",
+      "floor": 1,
+      "p0": [3, 108],
+      "p1": [40, 108],
+      "height": 12,
+      "thickness": 2.0,
+      "spindle_step": 4.8,
+      "material": "rail_teal",
+      "occluder": true,
+      "xray": false,
+      "blocks": true
+    },
+    {
+      "id": "rail_f1_left_inner",
+      "kind": "railing",
+      "floor": 1,
+      "p0": [40, 35],
+      "p1": [40, 108],
+      "height": 12,
+      "thickness": 2.0,
+      "spindle_step": 5.2,
+      "material": "rail_teal",
+      "occluder": true,
+      "xray": false,
+      "blocks": true
+    },
+    {
+      "id": "rail_f1_mid_stub",
+      "kind": "railing",
+      "floor": 1,
+      "p0": [40, 35],
+      "p1": [47, 35],
+      "height": 12,
+      "thickness": 2.0,
+      "spindle_step": 4.0,
+      "material": "rail_teal",
+      "occluder": true,
+      "xray": false,
+      "blocks": true
+    },
+    {
+      "id": "rail_f1_right_front",
+      "kind": "railing",
+      "floor": 1,
+      "p0": [69, 34],
+      "p1": [125, 34],
+      "height": 12,
+      "thickness": 2.0,
+      "spindle_step": 5.2,
+      "material": "rail_teal",
+      "occluder": true,
+      "xray": false,
+      "blocks": true
+    },
+    {
+      "id": "shelf_f1_corner",
+      "kind": "shelf",
+      "floor": 1,
+      "footprint": [3, 2, 13, 12],
+      "height": 18,
+      "tiers": 3,
+      "material": "wood_shelf",
+      "occluder": false,
+      "blocks": true
+    },
+    {
+      "id": "shelf_f1_mid_wall",
+      "kind": "shelf",
+      "floor": 1,
+      "footprint": [40, 2, 52, 10],
+      "height": 18,
+      "tiers": 3,
+      "material": "wood_shelf",
+      "occluder": false,
+      "blocks": true
+    },
+    {
+      "id": "shelf_f1_left_mid",
+      "kind": "shelf",
+      "floor": 1,
+      "footprint": [3, 37, 11, 48],
+      "height": 18,
+      "tiers": 3,
+      "material": "wood_shelf",
+      "occluder": false,
+      "blocks": true
+    },
+    {
+      "id": "desk_f1_reading",
+      "kind": "box",
+      "floor": 1,
+      "footprint": [92, 10, 112, 21],
+      "height": 10,
+      "material": "wood_furniture",
+      "occluder": true,
+      "xray": true,
+      "blocks": true
+    }
+  ],
+  "spawn": {
+    "floor": 1,
+    "wx": 82,
+    "wz": 20,
+    "dir": "SW"
+  }
+}

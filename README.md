@@ -4,9 +4,15 @@
 
 # vfxsmith-skill
 
-**Procedural pixel art VFX without checkerboard dither, linked multi-stage skill derivation, and automatic 3D-to-pixel IK skeletal action binding — zero npm dependencies.**
+**Production-crisp coding-agent skills and zero-dependency runtimes for 2D pixel art games: procedural zero-dither VFX + IK skeletal action binding, playable 2.5D isometric/top-down pixel scenes, and 2D side-scroller parallax panoramas with Strict Static-vs-GIF separation.**
 
-Ships with a reusable coding-agent skill ([`skills/pixel-vfx-author/`](skills/pixel-vfx-author/SKILL.md)) for **Claude Code, Codex, and Cursor**, an automated quality gate, a live browser inspector, and engine-ready sprite sheet + skeletal socket exports.
+Ships with three reusable coding-agent skills for **Claude Code, Codex, Antigravity, and Cursor**:
+
+| Skill | What it builds | Runtime & Tools |
+| :--- | :--- | :--- |
+| **[`skills/pixel-vfx-author/`](skills/pixel-vfx-author/SKILL.md)** | Zero-dither procedural pixel VFX, linked multi-stage combos, and beat-synchronized 3D-to-pixel IK skeletal action binding (`rig-binding.json`). | Zero-dep Node 18+ (`runtime/`, `tools/`) |
+| **[`skills/pixel-scene-craft/`](skills/pixel-scene-craft/SKILL.md)** | Playable multi-floor **2.5D Isometric & 3/4 Top-Down** pixel scenes (`1344×756` Design-First V7 & `672×378` parametric cutaways), mouse-draggable props, BFS pathfinding, and **V7.3 Strict Static-vs-GIF separation**. | Python 3.10+ (`pillow`, `numpy`) + zero-dep `viewer/scene-engine.js` |
+| **[`skills/pixel-sidescroller-craft/`](skills/pixel-sidescroller-craft/SKILL.md)** | Playable **2D Side-Scroller Parallax** & `2304×756` 3:1 super-wide seamless panoramas, 6-layer depth parallax, 100%-reachable platformer physics, spinning waterwheels/gears/airships, and **V2.1 Strict Static-vs-GIF separation**. | Python 3.10+ (`pillow`, `numpy`) + zero-dep `viewer/sidescroller-engine.js` |
 
 ---
 
@@ -79,9 +85,11 @@ Running `--rig-json` writes [`rig-binding.json`](media/dragon-dash-triple-cut-fi
 
 ---
 
-## Using the Coding-Agent Skill
+## Using the Coding-Agent Skills
 
-Copy [`skills/pixel-vfx-author/`](skills/pixel-vfx-author/) into your project's `.agents/skills/` or `.claude/skills/` directory, then scaffold and verify new effects locally:
+Copy any skill folder from [`skills/`](skills/) into your project's `.agents/skills/` or `.claude/skills/` directory:
+
+### 1. Procedural Pixel VFX (`skills/pixel-vfx-author/`)
 
 ```bash
 node tools/new.mjs my-effects/frost-nova
@@ -93,6 +101,71 @@ See the focused reference docs inside the skill:
 - [`authoring-spec.md`](skills/pixel-vfx-author/references/authoring-spec.md) — zero-dither rules, `defineParts` contract, short-palette safety
 - [`linked-vfx.md`](skills/pixel-vfx-author/references/linked-vfx.md) — component reuse & multi-stage skill composition
 - [`skeletal-binding.md`](skills/pixel-vfx-author/references/skeletal-binding.md) — 3D-to-pixel IK solver, sockets, reach clamping, and JSON export
+
+---
+
+### 2. Playable 2.5D Pixel Scenes — V7.3 Strict Static-vs-GIF (`skills/pixel-scene-craft/`)
+
+Turns multi-pass pixel art into playable 2:1 isometric or 3/4 top-down RPG worlds with **strict separation between animated GIF assets and pure static PNGs**:
+- **Every moving element** (water, waterfalls, molten lava, trees, meadow grass, spinning windmills/orreries, bobbing boats, flickering hearths/candelabras, curling steam, lanterns, weather particles) exports as its own **standalone transparent 24-frame looping `.gif`** (`out/gifs/*.gif`) + matching browser-safe sprite strip (`out/anim/*_24f.png`, `<= 10,240px` wide).
+- **Only 100% immovable terrain & props** remain in `out/static/base_static.png` and `out/static/layers/*.png` — every animated base pixel is cleanly punched out (`alpha = 0`) with verified zero-hole composite parity (`hole_ratio == 0.00000`).
+- Ships with zero-dependency Canvas2D engine [`viewer/scene-engine.js`](skills/pixel-scene-craft/viewer/scene-engine.js) (multi-floor stairs, BFS pathfinding, warm translucent X-ray occlusion, sit/brew/toggle-lights RPG interactions, and live mouse drag-and-drop editing).
+
+<p align="center">
+  <img src="media/scene-25d-v7-preview.gif" width="540" alt="2.5D V7 Sunlit Sakura Canal Market Square animated preview">
+  <img src="media/scene-25d-windmill.gif" width="170" alt="Standalone transparent spinning pixel windmill GIF">
+</p>
+
+<p align="center">
+  <img src="media/scene-25d-v7-static-vs-gif.png" width="840" alt="2.5D V7 Strict Static-vs-GIF Separation visual verification across four diverse scenes">
+</p>
+
+```bash
+pip install -r skills/pixel-scene-craft/requirements.txt
+
+# Extract lossless master-RGB layers & BFS walkmasks (V7 1344x756 native)
+python3 skills/pixel-scene-craft/tools/extract_v7_art_scene.py pixel-scenes/my_scene
+
+# Synthesize zero-twitch 24f physical motion (cutaway OR full-bleed outdoor)
+python3 skills/pixel-scene-craft/tools/animate_v7_outdoor.py pixel-scenes/my_scene
+
+# Enforce V7.3 Strict Static-vs-GIF separation (out/gifs/*.gif + out/static/*)
+python3 skills/pixel-scene-craft/tools/upgrade_scene_static_vs_gif.py --scene pixel-scenes/my_scene
+
+# Verify zero blank GIFs, zero static GIFs, and 0-hole composite alpha parity
+python3 skills/pixel-scene-craft/tools/verify_scene_gifs.py --scene pixel-scenes/my_scene
+```
+
+---
+
+### 3. Playable 2D Side-Scroller Parallax & Super-Wide Panoramas — V2.1 (`skills/pixel-sidescroller-craft/`)
+
+Builds strictly orthographic `pitch = 0°` side-scroller platformer worlds (`1344×756` single-panel or `2304×756` 3:1 seamless multi-panel panoramas stitched with `384px` overlap) with **6-depth-layer parallax**, **100%-reachable one-way platforms & ladders**, and **hero mechanical & environmental standalone transparent GIFs** (360° spinning waterwheels, floating sky-airships with spinning propellers & fluttering flags, counter-rotating lighthouse clockwork gears, swinging lanterns, drifting clouds, cascades, and lagoons):
+
+<p align="center">
+  <img src="media/scene-sidescroller-preview.gif" width="600" alt="2304x756 2D Side-Scroller Grand World-Tree Watermill and Sky-Airship Harbor">
+  <img src="media/scene-sidescroller-waterwheel.gif" width="180" alt="Standalone transparent 360-degree spinning giant waterwheel GIF">
+</p>
+
+<p align="center">
+  <img src="media/scene-sidescroller-static-vs-gif.png" width="840" alt="2D Side-Scroller V2.1 Pure Static Cutout vs 31 Standalone Transparent GIFs Composite">
+</p>
+
+```bash
+pip install -r skills/pixel-sidescroller-craft/requirements.txt
+
+# Optional: stitch 2304x756 super-wide West + East panels with 384px overlap
+python3 skills/pixel-sidescroller-craft/tools/stitch_sidescroller_panorama.py stitch west.jpg east.jpg raw/master_full.jpg
+
+# Extract 2x hard-edged parallax layers, draggable props, foreground occluders & reachability QC
+python3 skills/pixel-sidescroller-craft/tools/extract_sidescroller_scene.py pixel-sidescroller/my_level
+
+# Export all moving elements as standalone transparent GIFs + pure static PNGs + 72f parallax scroll GIF
+python3 skills/pixel-sidescroller-craft/tools/animate_sidescroller_scene.py pixel-sidescroller/my_level
+
+# Verify zero blank/static GIFs and composite parity
+python3 skills/pixel-scene-craft/tools/verify_scene_gifs.py --scene pixel-sidescroller/my_level
+```
 
 ---
 
