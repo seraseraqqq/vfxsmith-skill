@@ -1,0 +1,29 @@
+{
+  "name": "vfxsmith",
+  "displayName": "VfxSmith",
+  "version": "1.1.0",
+  "description": "Deterministic 2D pixel art VFX runtime, 2.5D/side-scroller scene authoring skills, and remote Streamable HTTP MCP server for Godot 4 and Unity 2D.",
+  "homepage": "https://vfxsmith.com",
+  "repository": "https://github.com/seraseraqqq/vfxsmith-skill",
+  "license": "MIT",
+  "author": {
+    "name": "VfxSmith",
+    "email": "support@vfxsmith.com",
+    "url": "https://vfxsmith.com"
+  },
+  "skills": [
+    "./skills/pixel-vfx-author",
+    "./skills/pixel-scene-craft",
+    "./skills/pixel-sidescroller-craft"
+  ],
+  "mcpServers": {
+    "vfxsmith": {
+      "url": "https://vfxsmith.com/mcp"
+    }
+  },
+  "categories": [
+    "game-development",
+    "design",
+    "developer-tools"
+  ]
+}
