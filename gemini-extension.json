@@ -1,0 +1,10 @@
+{
+  "name": "vfxsmith",
+  "description": "Search, customize, AI-remix, and export 863+ 2D pixel art VFX sprite sheets and Godot 4 / Unity 2D packs via MCP.",
+  "version": "1.1.0",
+  "mcpServers": {
+    "vfxsmith": {
+      "httpUrl": "https://vfxsmith.com/mcp"
+    }
+  }
+}
