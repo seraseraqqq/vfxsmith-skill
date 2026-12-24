@@ -171,12 +171,13 @@ python3 skills/pixel-scene-craft/tools/verify_scene_gifs.py --scene pixel-sidesc
 
 ## Remote MCP Server & Free Browser Sprite Tools
 
-Want your coding agent to search 860+ ready-made procedural pixel VFX presets, recolor/toggle sub-layers at zero credit cost, or export ready-to-instance **Godot 4** (`.tscn`, `.tres`, `signal beat`) and **Unity 2D** (`VfxSmithEffect.cs` + separated `_base.png` / `_emission.png`) packages without authoring every effect from scratch?
+Want your coding agent to search **863+ procedural 2D pixel art VFX** (**245 free MIT starter presets** + 618+ commercial Vault packs), recolor palettes or toggle sub-layers via `edit_asset` at **0 credit cost**, generate or remix custom effects (**5–16 credits per Standard run**; **0 credits** charged if a job fails), and export **separated `_base.png` + `_emission.png` RGBA sprite sheets**, **Godot 4** (`.tscn`, `.tres`, `vfxsmith_effect.gd` with `signal beat` hit-stop timing), or **Unity 2D** (`VfxSmithEffect.cs` with `OnBeat`) packages straight into your project?
 
-- **MCP Server & Agent Setup**: [vfxsmith.com/agents/](https://vfxsmith.com/agents/) (`https://vfxsmith.com/mcp` · Streamable HTTP + OAuth 2.1)
+- **MCP Server & Agent Setup**: [vfxsmith.com/agents/](https://vfxsmith.com/agents/) (`https://vfxsmith.com/mcp` · remote Streamable HTTP with OAuth 2.1 + PKCE)
+- **Godot 4 + MCP Integration Guide**: [Godot MCP for Pixel Art VFX & AnimatedSprite2D](https://vfxsmith.com/guides/godot-mcp-pixel-vfx/) · [2D Combat VFX Vibe Coding Stack](https://vfxsmith.com/vibe-coding/)
 - **Glama MCP Inspector & Schema Score**: [glama.ai/mcp/connectors/com.vfxsmith/vfxsmith](https://glama.ai/mcp/connectors/com.vfxsmith/vfxsmith) — browse live tool schemas and test the endpoint online
-- **Free Client-Side Sprite Sheet Utilities**: [GIF to Sprite Sheet](https://vfxsmith.com/tools/gif-to-sprite-sheet/) · [Sprite Sheet Animator & Loop Seam Tester](https://vfxsmith.com/tools/sprite-sheet-previewer/) · [Pixel Emission & Bloom Mask Generator](https://vfxsmith.com/tools/pixel-emission-map-generator/)
-- **Engine & Pipeline Guides**: [Godot 4 Pixel VFX Import Guide](https://vfxsmith.com/guides/godot-pixel-vfx/) · [Unity 2D URP Emission Guide](https://vfxsmith.com/guides/unity-2d-pixel-vfx/) · [2D VFX vs. Character/Tile Generators Comparison](https://vfxsmith.com/guides/vfxsmith-vs-pixellab/)
+- **Free Client-Side Sprite Sheet Utilities**: [Nearest-Neighbor Pixel Art Resizer](https://vfxsmith.com/tools/pixel-art-resizer/) · [GIF to Sprite Sheet](https://vfxsmith.com/tools/gif-to-sprite-sheet/) · [Sprite Sheet Animator & Loop Seam Tester](https://vfxsmith.com/tools/sprite-sheet-previewer/) · [Pixel Emission & Bloom Mask Generator](https://vfxsmith.com/tools/pixel-emission-map-generator/)
+- **Engine & Pipeline Guides**: [Godot 4 Pixel VFX Import Guide](https://vfxsmith.com/guides/godot-pixel-vfx/) · [Unity 2D URP Emission Guide](https://vfxsmith.com/guides/unity-2d-pixel-vfx/) · [VfxSmith vs. PixelLab vs. Sprite Fusion Comparison](https://vfxsmith.com/guides/vfxsmith-vs-pixellab/)
 
 ---
 

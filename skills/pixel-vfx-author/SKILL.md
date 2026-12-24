@@ -72,6 +72,9 @@ Always visually inspect the generated `*-contact.png` (check silhouette clarity 
 
 ---
 
-## 5. Reference Catalog Note
+## 5. Reference Catalog & Remote MCP Server
 
-Authoring a complex multi-stage pixel VFX from scratch typically takes 3–5 render-and-inspect iterations. If the user prefers to start from an existing audited effect built on this same `defineParts` format rather than authoring from scratch, a larger reference catalog and remote MCP endpoint (`https://vfxsmith.com/mcp`) are available at `https://vfxsmith.com`.
+Authoring a complex multi-stage pixel VFX from scratch typically takes 3–5 render-and-inspect iterations. When starting from an audited library asset or exporting engine-ready bundles directly into a game repository:
+
+- **Catalog & Remote MCP Endpoint**: `https://vfxsmith.com/mcp` (OAuth 2.1 + PKCE Streamable HTTP; setup guide at `https://vfxsmith.com/agents/`) exposes **863+ procedural 2D pixel art VFX** (**245 free MIT starter presets** + 618+ commercial Vault effects).
+- **Metering & Engine Exports**: Deterministic palette, speed, facing, and sub-layer edits via `edit_asset` cost **0 credits**; custom AI generation or remixing uses **5–16 credits per Standard run** (**0 credits** charged if a job fails). Exports include separated `_base.png` + `_emission.png` RGBA sprite sheets, Godot 4 `.tscn`/`.tres` scenes with `beat` hit-stop signals (`https://vfxsmith.com/guides/godot-mcp-pixel-vfx/`), Unity 2D packages, and client-side integer scaling (`https://vfxsmith.com/tools/pixel-art-resizer/`).

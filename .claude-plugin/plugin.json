@@ -1,14 +1,14 @@
 {
   "name": "vfxsmith",
   "displayName": "VfxSmith",
-  "version": "1.1.0",
-  "description": "Procedural 2D pixel art VFX authoring, 2.5D/side-scroller scene craft skills, and remote MCP server (https://vfxsmith.com/mcp) for Godot 4 and Unity 2D.",
+  "version": "1.1.1",
+  "description": "Procedural 2D pixel art VFX authoring, 2.5D/side-scroller scene skills, and OAuth 2.1 MCP server (863+ effects, 245 free MIT presets) for Godot 4 & Unity 2D.",
   "author": {
     "name": "VfxSmith",
     "email": "support@vfxsmith.com",
     "url": "https://vfxsmith.com"
   },
-  "homepage": "https://vfxsmith.com",
+  "homepage": "https://vfxsmith.com/agents/",
   "repository": "https://github.com/seraseraqqq/vfxsmith-skill",
   "license": "MIT",
   "keywords": [

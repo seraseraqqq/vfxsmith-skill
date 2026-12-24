@@ -9,7 +9,7 @@
     {
       "name": "vfxsmith",
       "source": "./",
-      "description": "Author pixel-crisp 2D combat VFX, 2.5D scenes, and side-scroller parallax environments, or search & export 863+ sprite sheets via https://vfxsmith.com/mcp.",
+      "description": "Author pixel-crisp 2D combat VFX, 2.5D scenes, and parallax worlds, or search & export 863+ sprite sheets (245 free MIT presets; 5-16 credits/Standard AI run) via https://vfxsmith.com/mcp.",
       "category": "gamedev",
       "tags": [
         "pixel-art",
