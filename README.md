@@ -6,6 +6,11 @@
 
 **Production-crisp coding-agent skills and zero-dependency runtimes for 2D pixel art games: procedural zero-dither VFX + IK skeletal action binding, playable 2.5D isometric/top-down pixel scenes, and 2D side-scroller parallax panoramas with Strict Static-vs-GIF separation.**
 
+> **Want ready-to-use assets instead of authoring from scratch?**
+> - **Playable 2.5D Pixel Scene Packs** → [**vfxsmith.com/scenes/**](https://vfxsmith.com/scenes/) — Pre-layered multi-floor cutaways & outdoor worlds with standalone transparent GIFs, static cutouts, draggable props & walkmasks (includes a free starter scene + one-time Vault passes, no subscription).
+> - **Connect VfxSmith MCP (Claude Code · Codex · Cursor)** → [**vfxsmith.com/agents/**](https://vfxsmith.com/agents/) (`https://vfxsmith.com/mcp`) — Search **863+ pixel VFX** (245 free MIT + 618+ Vault), recolor & toggle sub-layers at 0 credits, and export ready-to-instance **Godot 4** (`.tscn`/`.tres`/`.gd`) & **Unity 2D** packs in seconds.
+> - **Free Browser Sprite Tools** → [**vfxsmith.com/tools/**](https://vfxsmith.com/tools/) — Zero-upload resizer, GIF-to-sprite-sheet, animator & emission mask utilities.
+
 Ships with three reusable coding-agent skills for **Claude Code, Codex, Antigravity, and Cursor**:
 
 | Skill | What it builds | Runtime & Tools |
@@ -173,6 +178,7 @@ python3 skills/pixel-scene-craft/tools/verify_scene_gifs.py --scene pixel-sidesc
 
 Want your coding agent to search **863+ procedural 2D pixel art VFX** (**245 free MIT starter presets** + 618+ commercial Vault packs), recolor palettes or toggle sub-layers via `edit_asset` at **0 credit cost**, generate or remix custom effects (**5–16 credits per Standard run**; **0 credits** charged if a job fails), and export **separated `_base.png` + `_emission.png` RGBA sprite sheets**, **Godot 4** (`.tscn`, `.tres`, `vfxsmith_effect.gd` with `signal beat` hit-stop timing), or **Unity 2D** (`VfxSmithEffect.cs` with `OnBeat`) packages straight into your project?
 
+- **Playable 2.5D Pixel Scene Packs**: [vfxsmith.com/scenes/](https://vfxsmith.com/scenes/) — Drop-in multi-floor & outdoor 2.5D pixel scenes with pre-separated transparent GIFs, static layers, draggable props & BFS walkmasks (free starter scene + one-time Vault passes)
 - **MCP Server & Agent Setup**: [vfxsmith.com/agents/](https://vfxsmith.com/agents/) (`https://vfxsmith.com/mcp` · remote Streamable HTTP with OAuth 2.1 + PKCE)
 - **Godot 4 + MCP Integration Guide**: [Godot MCP for Pixel Art VFX & AnimatedSprite2D](https://vfxsmith.com/guides/godot-mcp-pixel-vfx/) · [2D Combat VFX Vibe Coding Stack](https://vfxsmith.com/vibe-coding/)
 - **Glama MCP Inspector & Schema Score**: [glama.ai/mcp/connectors/com.vfxsmith/vfxsmith](https://glama.ai/mcp/connectors/com.vfxsmith/vfxsmith) — browse live tool schemas and test the endpoint online
